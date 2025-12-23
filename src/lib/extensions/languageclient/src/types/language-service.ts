@@ -43,7 +43,61 @@ export interface LanguageService {
     provideSignatureHelp(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.SignatureHelp | null>
 
     findDocumentHighlights(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.DocumentHighlight[]>
-    
+
+    // Navigation capabilities
+    findDefinition(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.Definition | lsp.LocationLink[] | null>
+
+    findTypeDefinition(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.Definition | lsp.LocationLink[] | null>
+
+    findImplementation(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.Definition | lsp.LocationLink[] | null>
+
+    findDeclaration(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.Definition | lsp.LocationLink[] | null>
+
+    findReferences(document: lsp.TextDocumentIdentifier, position: lsp.Position, context: lsp.ReferenceContext): Promise<lsp.Location[] | null>
+
+    // Code manipulation capabilities
+    doRename(document: lsp.TextDocumentIdentifier, position: lsp.Position, newName: string): Promise<lsp.WorkspaceEdit | null>
+
+    prepareRename(document: lsp.TextDocumentIdentifier, position: lsp.Position): Promise<lsp.Range | { range: lsp.Range; placeholder: string } | null>
+
+    getCodeActions(document: lsp.TextDocumentIdentifier, range: lsp.Range, context: lsp.CodeActionContext): Promise<(lsp.Command | lsp.CodeAction)[] | null>
+
+    resolveCodeAction(codeAction: lsp.CodeAction): Promise<lsp.CodeAction>
+
+    // Document structure capabilities
+    getDocumentSymbols(document: lsp.TextDocumentIdentifier): Promise<lsp.SymbolInformation[] | lsp.DocumentSymbol[] | null>
+
+    getWorkspaceSymbols(query: string): Promise<lsp.SymbolInformation[] | lsp.WorkspaceSymbol[] | null>
+
+    getFoldingRanges(document: lsp.TextDocumentIdentifier): Promise<lsp.FoldingRange[] | null>
+
+    getSelectionRanges(document: lsp.TextDocumentIdentifier, positions: lsp.Position[]): Promise<lsp.SelectionRange[] | null>
+
+    getDocumentLinks(document: lsp.TextDocumentIdentifier): Promise<lsp.DocumentLink[] | null>
+
+    resolveDocumentLink(link: lsp.DocumentLink): Promise<lsp.DocumentLink>
+
+    // Visual capabilities
+    getCodeLenses(document: lsp.TextDocumentIdentifier): Promise<lsp.CodeLens[] | null>
+
+    resolveCodeLens(codeLens: lsp.CodeLens): Promise<lsp.CodeLens>
+
+    getDocumentColors(document: lsp.TextDocumentIdentifier): Promise<lsp.ColorInformation[] | null>
+
+    getColorPresentations(document: lsp.TextDocumentIdentifier, color: lsp.Color, range: lsp.Range): Promise<lsp.ColorPresentation[] | null>
+
+    // Semantic tokens (advanced syntax highlighting)
+    getSemanticTokens(document: lsp.TextDocumentIdentifier): Promise<lsp.SemanticTokens | null>
+
+    getSemanticTokensRange(document: lsp.TextDocumentIdentifier, range: lsp.Range): Promise<lsp.SemanticTokens | null>
+
+    getSemanticTokensDelta(document: lsp.TextDocumentIdentifier, previousResultId: string): Promise<lsp.SemanticTokens | lsp.SemanticTokensDelta | null>
+
+    // Inline capabilities
+    getInlayHints(document: lsp.TextDocumentIdentifier, range: lsp.Range): Promise<lsp.InlayHint[] | null>
+
+    resolveInlayHint(inlayHint: lsp.InlayHint): Promise<lsp.InlayHint>
+
     dispose(): void;
 }
 
@@ -200,7 +254,25 @@ export interface ProviderOptions {
         completionResolve: boolean,
         format: boolean,
         documentHighlights: boolean,
-        signatureHelp: boolean
+        signatureHelp: boolean,
+        definition: boolean,
+        typeDefinition: boolean,
+        implementation: boolean,
+        declaration: boolean,
+        references: boolean,
+        rename: boolean,
+        prepareRename: boolean,
+        codeAction: boolean,
+        codeLens: boolean,
+        documentSymbol: boolean,
+        workspaceSymbol: boolean,
+        foldingRange: boolean,
+        selectionRange: boolean,
+        documentLink: boolean,
+        documentColor: boolean,
+        colorPresentation: boolean,
+        semanticTokens: boolean,
+        inlayHint: boolean
     },
     markdownConverter?: MarkDownConverter
 }
@@ -217,6 +289,24 @@ export type SupportedFeatures =
     | "diagnostics"
     | "signatureHelp"
     | "documentHighlight"
+    | "definition"
+    | "typeDefinition"
+    | "implementation"
+    | "declaration"
+    | "references"
+    | "rename"
+    | "prepareRename"
+    | "codeAction"
+    | "codeLens"
+    | "documentSymbol"
+    | "workspaceSymbol"
+    | "foldingRange"
+    | "selectionRange"
+    | "documentLink"
+    | "documentColor"
+    | "colorPresentation"
+    | "semanticTokens"
+    | "inlayHint"
 
 export interface ServiceConfig extends BaseConfig {
     className: string,
